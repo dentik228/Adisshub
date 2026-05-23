@@ -1,0 +1,42 @@
+local cg = game.CoreGui
+if cg:FindFirstChild("DeltaMenu") then cg.DeltaMenu:Destroy() end
+
+local function create(className, props)
+    local obj = Instance.new(className)
+    for k, v in pairs(props) do obj[k] = v end return obj
+end
+
+local gui = create("ScreenGui", {Name = "DeltaMenu", Parent = cg})
+
+-- Кнопка открытия
+local openBtn = create("TextButton", {
+    Size = UDim2.new(0, 50, 0, 50), Position = UDim2.new(0.5, -25, 0.9, -25),
+    BackgroundColor3 = Color3.fromRGB(30, 30, 30), Text = "Abiss hub",
+    TextColor3 = Color3.new(1, 1, 1), TextScaled = true,
+    Active = true, Draggable = true, Parent = gui
+})
+
+-- Большое меню
+local menu = create("Frame", {
+    Size = UDim2.new(0, 400, 0, 280), Position = UDim2.new(0.5, -200, 0.5, -140),
+    BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 2,
+    Visible = false, Active = true, Draggable = true, Parent = gui
+})
+
+-- Заголовок
+create("TextLabel", {
+    Text = "Abiss hub", Size = UDim2.new(0, 80, 0, 20), Position = UDim2.new(0, 10, 0, 5),
+    BackgroundTransparency = 1, TextSize = 16, TextColor3 = Color3.new(1, 1, 1),
+    TextXAlignment = 0, Font = 3, Parent = menu
+})
+
+-- Кнопка крестик
+local closeBtn = create("TextButton", {
+    Text = "✖", Font = 3, TextColor3 = Color3.new(1, 1, 1), TextScaled = true,
+    BackgroundTransparency = 1, Size = UDim2.new(0, 40, 0, 40),
+    Position = UDim2.new(1, -45, 0, 5), ZIndex = 2, Parent = menu
+})
+
+-- Логика кнопок
+closeBtn.MouseButton1Click:Connect(function() menu.Visible = false; openBtn.Visible = true end)
+openBtn.MouseButton1Click:Connect(function() menu.Visible = true; openBtn.Visible = false end)
